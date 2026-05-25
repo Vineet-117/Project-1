@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamer's Den | Game Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Gamer's Den home">
+      <span class="brand-mark">GD</span>
+      <span>Gamer's Den</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#store">Store</a>
+      <a href="#deals">Deals</a>
+      <a href="#library">Library</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <button class="cart-button" id="openCart" type="button" aria-label="Open cart">
+      Cart <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <div class="screen shot-one"></div>
+        <div class="screen shot-two"></div>
+        <div class="screen shot-three"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Fresh releases and weekend offers</p>
+        <h1>Gamer's Den</h1>
+        <p class="hero-copy">Browse, compare, wishlist, and buy fictional PC games in a Steam-inspired store built with simple HTML, CSS, and JavaScript.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#store">Explore Store</a>
+          <a class="secondary-action" href="#deals">View Deals</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Store statistics">
+      <div>
+        <strong>24K+</strong>
+        <span>players online</span>
+      </div>
+      <div>
+        <strong>42</strong>
+        <span>weekly deals</span>
+      </div>
+      <div>
+        <strong>4.8</strong>
+        <span>avg. rating</span>
+      </div>
+      <div>
+        <strong>Instant</strong>
+        <span>digital access</span>
+      </div>
+    </section>
+
+    <section class="store-shell" id="store">
+      <aside class="sidebar" aria-label="Store filters">
+        <h2>Browse</h2>
+        <label class="search-box" for="searchInput">
+          <span>Search games</span>
+          <input id="searchInput" type="search" placeholder="Try racing, RPG, space">
+        </label>
+
+        <div class="filter-group">
+          <p>Genre</p>
+          <div class="chip-list" id="genreFilters"></div>
+        </div>
+
+        <div class="filter-group">
+          <p>Price</p>
+          <div class="chip-list">
+            <button class="chip active" type="button" data-price="all">All</button>
+            <button class="chip" type="button" data-price="under1000">Under Rs.1000</button>
+            <button class="chip" type="button" data-price="sale">On sale</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Store catalog</p>
+            <h2>Featured Games</h2>
+          </div>
+          <select id="sortSelect" aria-label="Sort games">
+            <option value="featured">Featured</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+        <p class="empty-state" id="emptyState">No games found. Try a different search or filter.</p>
+      </section>
+    </section>
+
+    <section class="deals-band" id="deals">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Limited offers</p>
+          <h2>Weekend Deal Shelf</h2>
+        </div>
+      </div>
+      <div class="deal-row" id="dealRow"></div>
+    </section>
+
+    <section class="library-band" id="library">
+      <div>
+        <p class="eyebrow">Player dashboard</p>
+        <h2>Your Wishlist</h2>
+        <p id="wishlistText">Add games to your wishlist to track them here.</p>
+      </div>
+      <div class="wishlist-list" id="wishlistList"></div>
+    </section>
+
+    <section class="support-band" id="support">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Built for a resume demo</h2>
+      </div>
+      <div class="support-grid">
+        <article>
+          <h3>Frontend skills</h3>
+          <p>Responsive layout, product cards, modals, drawer UI, filters, sorting, and state management.</p>
+        </article>
+        <article>
+          <h3>Store logic</h3>
+          <p>Cart totals, discount pricing, wishlist storage, search, and category browsing with JavaScript.</p>
+        </article>
+        <article>
+          <h3>Next upgrade</h3>
+          <p>Add login, payment simulation, admin game upload, or a backend API when you are ready.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">x</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">Rs.0</strong>
+        </div>
+        <div>
+          <span>Platform fee</span>
+          <strong>Rs.49</strong>
+        </div>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="cartTotal">Rs.0</strong>
+        </div>
+        <button class="checkout-button" type="button" id="checkoutButton">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="gameModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="icon-button modal-close" id="closeModal" type="button" aria-label="Close details">x</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
